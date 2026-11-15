@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <p>This is Products page</p>
+    <p>Here is where you can view the products available and add more.</p>
+
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Add Products
+    </button>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5">Adding Products</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="/add_product" method="post">
+                        <div class="mb-3">
+                            <label for="p_name" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="p_name" name="p_name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label">Quantity</label>
+                            <input type="number" class="form-control" id="quantity" name="quantity" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Price</label>
+                            <input type="number" class="form-control" id="price" name="price" min="0" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <input type="text" class="form-control" id="description" name="description" maxlength="100">
+                        </div>
+                        <div class="mb-3">
+                            <label for="farmer_id" class="form-label">Farmer</label>
+                            <select class="form-select" id="farmer_id" name="farmer_id">
+                                <option value="">-- No farmer --</option>
+                                {% for f in farmers %}
+                                <option value="{{ f[0] }}">{{ f[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table id="example" class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th><th>Product</th><th>Quantity</th><th>Price</th>
+                <th>Description</th><th>Farmer</th><th>Date Added</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products_data %}
+            <tr>
+                <td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td><td>{{ p[3] }}</td>
+                <td>{{ p[4] }}</td><td>{{ p[5] }}</td><td>{{ p[6] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="text-center">No products yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

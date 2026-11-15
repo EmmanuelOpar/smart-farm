@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart farm</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <style>
+        .nav-link {
+            transition-duration: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: rgb(13, 253, 133) !important;
+            transform: scale(1.1);
+        }
+
+        .navbar-brand:hover {
+            color: rgb(13, 253, 133) !important;
+            transform: scale(1.1);
+        }
+
+        .smart-footer {
+            background-color: darkgreen;
+            color: #fbf9f9;
+            padding: 10px 20px;
+            margin-top: 30px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            color: rgb(13, 253, 133) !important;
+            transform: scale(1.1);
+        }
+
+        body {
+            padding-top: 100px;
+            background-color: darkseagreen;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="p-3 mb-2 bg-success-subtle text-success-emphasis min-vh-100 ">
+        <nav class="navbar navbar-expand-lg mx-5 mt-3 rounded fixed-top" style="background-color:green;">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/about" style="color: white; font-size:26px;">Smart Farm</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+
+                        {% if session.farmer_id %}
+                        <li class="nav-item">
+                            <a class="nav-link active mx-3" aria-current="page" href="/"
+                                style="color: white;font-size:23px;">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mx-3" href="/products"
+                                style="color: white;font-size:23px;">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mx-3" href="/loans" style="color: white;font-size:23px;">Loans</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mx-3" href="/farmservices" style="color: white;font-size:23px;">Farm
+                                Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mx-3" href="/farmutility" style="color: white;font-size:23px;">Farm
+                                Utility</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mx-3" href="/logout" style="color: white;font-size:23px;">Logout
+                                ({{ session.name }})</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link mx-3" href="/login" style="color: white;font-size:23px;">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mx-3" href="/register"
+                                style="color: white;font-size:23px;">Register</a>
+                        </li>
+                        {% endif %}
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        {% block content %}
+        {% endblock %}
+
+        <footer class="smart-footer mx-5 mt-3 rounded ">
+            <div class="container">
+                <h3>Smart Farm</h3>
+
+                <p>Building a sustainable future through better farming and smarter growing </p>
+
+                {% if session.farmer_id %}
+                <div class="footer-links mx-3">
+                    <a class="footer-link mx-3" href="/" style="color: white;font-size:23px;">Home</a><br>
+                    <a class="footer-link mx-3" href="/farmutility" style="color: white;font-size:23px;">Farm
+                        Utility</a><br>
+                    <a class="footer-link mx-3" href="/farmservices" style="color: white;font-size:23px;">Farm
+                        Services</a><br>
+                    <a class="footer-link mx-3" href="/loans" style="color: white;font-size:23px;">Loans</a>
+                </div>
+                {% endif %}
+
+                <hr>
+
+                <p class="copyright">
+                    &copy; 2026 Smart Farm. All rights reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

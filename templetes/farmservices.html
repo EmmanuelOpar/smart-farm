@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <p>This is the Farm Services page</p>
+    <p>Book services for farmers and manage service providers.</p>
+
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookingModal">
+        Book a Service
+    </button>
+    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#providerModal">
+        Add Service Provider
+    </button>
+
+    <!-- Booking modal -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5">Book a Service</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="/add_booking" method="post">
+                        <div class="mb-3">
+                            <label for="b_farmer" class="form-label">Farmer</label>
+                            <select class="form-select" id="b_farmer" name="farmer_id" required>
+                                <option value="">-- Select farmer --</option>
+                                {% for f in farmers %}
+                                <option value="{{ f[0] }}">{{ f[1] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="b_provider" class="form-label">Service Provider</label>
+                            <select class="form-select" id="b_provider" name="provider_id" required>
+                                <option value="">-- Select provider --</option>
+                                {% for p in providers %}
+                                <option value="{{ p[0] }}">{{ p[1] }} ({{ p[4] }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="b_date" class="form-label">Booking Date</label>
+                            <input type="date" class="form-control" id="b_date" name="booking_date">
+                            <div class="form-text">Leave empty to use today's date.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="b_status" class="form-label">Status</label>
+                            <select class="form-select" id="b_status" name="status">
+                                <option>Pending</option>
+                                <option>Confirmed</option>
+                                <option>Completed</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Book Service</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provider modal -->
+    <div class="modal fade" id="providerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5">Add Service Provider</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="/add_provider" method="post">
+                        <div class="mb-3">
+                            <label for="sp_name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="sp_name" name="name" maxlength="100" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sp_phone" class="form-label">Phone</label>
+                            <input type="text" class="form-control" id="sp_phone" name="phone" maxlength="20" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sp_location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="sp_location" name="location" maxlength="100" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sp_type" class="form-label">Service Type</label>
+                            <input type="text" class="form-control" id="sp_type" name="service_type" maxlength="100"
+                                   placeholder="e.g. Ploughing, Spraying, Transport">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-success">Add Provider</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings table -->
+    <h4 class="mt-4">Bookings</h4>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th><th>Farmer</th><th>Provider</th><th>Service</th><th>Date</th><th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b[0] }}</td><td>{{ b[1] }}</td><td>{{ b[2] }}</td>
+                <td>{{ b[3] }}</td><td>{{ b[4] }}</td><td>{{ b[5] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-center">No bookings yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Providers table -->
+    <h4 class="mt-4">Service Providers</h4>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Phone</th><th>Location</th><th>Service Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in providers %}
+            <tr>
+                <td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td>
+                <td>{{ p[3] }}</td><td>{{ p[4] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center">No providers yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
